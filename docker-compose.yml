@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  rag-chat-storage:
+    container_name: rag-chat-storage
+    # Builds the Docker image based on the Dockerfile in the current directory
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        RAG_API_KEY: ${RAG_API_KEY}
+    ports:
+      - "8081:8081"
+    # Load environment variables from the .env file at runtime
+    env_file:
+      - .env
+    # Pass the API key again as an environment variable for Spring to read
+    environment:
+      RAG_API_KEY: ${RAG_API_KEY}
+      SERVER_PORT: 8081
+    networks:
+      - rag-net
+
+networks:
+  rag-net:
+    driver: bridge
